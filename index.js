@@ -1,4 +1,4 @@
-process.loadEnvFile();
+if (require('fs').existsSync('.env')) process.loadEnvFile();
 const express = require('express');
 const { Pool } = require('pg');
 const bcrypt = require('bcryptjs');
@@ -81,4 +81,4 @@ app.delete('/applications/:id', async (req, res) => {
   res.status(204).end();
 });
 
-app.listen(3000, () => console.log('Running on port 3000'));
+app.listen(process.env.PORT || 3000, () => console.log('Server running'));

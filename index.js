@@ -6,6 +6,7 @@ const jwt = require('jsonwebtoken');
 
 const app = express();
 app.use(express.json());
+app.use(express.static(require('path').join(__dirname, 'public')));
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));

@@ -38,3 +38,10 @@ CREATE TABLE applications (
 | DELETE | /applications/:id | Delete one |
 
 The `/applications` routes need the header `Authorization: Bearer <token>`.
+
+## How authentication works
+1. The user sends an email and password to `/login`.
+2. The server finds the user and checks the password against the bcrypt hash.
+3. If it matches, the server returns a JWT that expires in one day.
+4. The client sends the token in the `Authorization` header.
+5. A middleware verifies it, and only that user's applications are returned.
